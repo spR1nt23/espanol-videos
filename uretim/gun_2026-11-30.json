@@ -1,0 +1,7 @@
+[
+  {"slug": "01_senin_icin_buradayim", "tr": "Senin için buradayım", "es": "Yo estoy aquí para ti", "es_say": "Yo estoy aquí para ti.", "okunus": "yo es-TOY a-Kİ pa-ra Tİ", "emoji": "🤗", "hue": 0.08, "konu": "seniniçinburadayım", "saat": "18:00"},
+  {"slug": "02_beni_kiskaniyor_musun", "tr": "Beni kıskanıyor musun?", "es": "¿Tienes celos de mí?", "es_say": "¿Tienes celos de mí?", "okunus": "TYE-nes SE-los de Mİ", "emoji": "😏", "hue": 0.35, "konu": "benikıskanıyormusun", "saat": "19:30"},
+  {"slug": "03_beni_ozledigini_soyle", "tr": "Beni özlediğini söyle", "es": "Dime que me extrañas", "es_say": "Dime que me extrañas.", "okunus": "Dİ-me ke me eks-TRA-nyas", "emoji": "🥺", "hue": 0.55, "konu": "beniözlediğinisöyle", "saat": "21:00"},
+  {"slug": "04_bana_dogruyu_soyle", "tr": "Bana doğruyu söyle", "es": "Dime la verdad", "es_say": "Dime la verdad.", "okunus": "Dİ-me la ber-DAD", "emoji": "🙏", "hue": 0.7, "konu": "banadoğruyusöyle", "saat": "22:00"},
+  {"slug": "05_seni_mutlu_etmek_istiyorum", "tr": "Seni mutlu etmek istiyorum", "es": "Yo quiero hacerte feliz", "es_say": "Yo quiero hacerte feliz.", "okunus": "yo KYE-ro a-SER-te fe-LİS", "emoji": "😊", "hue": 0.9, "konu": "senimutluetmekistiyorum", "saat": "23:00"}
+]
