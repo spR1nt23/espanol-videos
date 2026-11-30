@@ -1,0 +1,7 @@
+[
+  {"slug": "01_beni_ozleyecek_misin", "tr": "Beni özleyecek misin?", "es": "¿Me vas a extrañar?", "es_say": "¿Me vas a extrañar?", "okunus": "me BAS a eks-tra-NYAR", "emoji": "🥺", "hue": 0.6, "konu": "beniözleyecekmisin", "saat": "18:00"},
+  {"slug": "02_neden_bana_yazmadin", "tr": "Neden bana yazmadın?", "es": "¿Por qué no me escribiste?", "es_say": "¿Por qué no me escribiste?", "okunus": "por KE no me es-kri-BİS-te", "emoji": "📱", "hue": 0.12, "konu": "nedenbanayazmadın", "saat": "19:30"},
+  {"slug": "03_beni_hic_unutma", "tr": "Beni hiç unutma", "es": "Nunca me olvides", "es_say": "Nunca me olvides.", "okunus": "NUN-ka me ol-Bİ-des", "emoji": "💭", "hue": 0.78, "konu": "benihiçunutma", "saat": "21:00"},
+  {"slug": "04_sen_benim_icin_ozelsin", "tr": "Sen benim için özelsin", "es": "Eres especial para mí", "es_say": "Eres especial para mí.", "okunus": "E-res es-pe-SYAL pa-ra Mİ", "emoji": "✨", "hue": 0.95, "konu": "senbenimiçinözelsin", "saat": "22:00"},
+  {"slug": "05_bana_sarilir_misin", "tr": "Bana sarılır mısın?", "es": "¿Me das un abrazo?", "es_say": "¿Me das un abrazo?", "okunus": "me DAS un a-BRA-so", "emoji": "🤗", "hue": 0.4, "konu": "banasarılırmısın", "saat": "23:00"}
+]
