@@ -1,0 +1,7 @@
+[
+  {"slug": "01_beni_ne_kadar_seviyorsun", "tr": "Beni ne kadar seviyorsun?", "es": "¿Cuánto me quieres?", "es_say": "¿Cuánto me quieres?", "okunus": "KUAN-to me KYE-res", "emoji": "💞", "hue": 0.92, "konu": "beninekadarseviyorsun", "saat": "18:00"},
+  {"slug": "02_bana_bir_sir_soyle", "tr": "Bana bir sır söyle", "es": "Cuéntame un secreto", "es_say": "Cuéntame un secreto.", "okunus": "KUEN-ta-me un se-KRE-to", "emoji": "🤫", "hue": 0.7, "konu": "banabirsırsöyle", "saat": "19:30"},
+  {"slug": "03_lutfen_beni_ara", "tr": "Lütfen beni ara", "es": "Llámame, por favor", "es_say": "Llámame, por favor.", "okunus": "YA-ma-me por fa-BOR", "emoji": "📞", "hue": 0.15, "konu": "lütfenbeniara", "saat": "21:00"},
+  {"slug": "04_benimle_birlikte_olur_musun", "tr": "Benimle birlikte olur musun?", "es": "¿Quieres estar conmigo?", "es_say": "¿Quieres estar conmigo?", "okunus": "KYE-res es-TAR kon-Mİ-go", "emoji": "💍", "hue": 0.55, "konu": "benimlebirlikteolurmusun", "saat": "22:00"},
+  {"slug": "05_hep_yaninda_olacagim", "tr": "Hep yanında olacağım", "es": "Siempre estaré contigo", "es_say": "Siempre estaré contigo.", "okunus": "SYEM-pre es-ta-RE kon-Tİ-go", "emoji": "🫂", "hue": 0.05, "konu": "hepyanındaolacağım", "saat": "23:00"}
+]
