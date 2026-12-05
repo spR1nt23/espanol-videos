@@ -1,0 +1,7 @@
+[
+  {"slug": "01_bana_ne_zaman_yazacaksin", "tr": "Bana ne zaman yazacaksın?", "es": "¿Cuándo me vas a escribir?", "es_say": "¿Cuándo me vas a escribir?", "okunus": "KUAN-do me bas a es-kri-BİR", "emoji": "💬", "hue": 0.6, "konu": "bananezamanyazacaksın", "saat": "18:00"},
+  {"slug": "02_sesini_cok_ozledim", "tr": "Sesini çok özledim", "es": "Extraño mucho tu voz", "es_say": "Yo extraño mucho tu voz.", "okunus": "eks-TRA-nyo MU-cho tu BOS", "emoji": "🥺", "hue": 0.85, "konu": "sesiniçoközledim", "saat": "19:30"},
+  {"slug": "03_bu_gece_ne_yapacaksin", "tr": "Bu gece ne yapacaksın?", "es": "¿Qué harás esta noche?", "es_say": "¿Qué harás esta noche?", "okunus": "ke a-RAS ES-ta NO-che", "emoji": "🌙", "hue": 0.72, "konu": "bugeceneyapacaksın", "saat": "21:00"},
+  {"slug": "04_bana_bir_sarki_soyle", "tr": "Bana bir şarkı söyle", "es": "Cántame una canción", "es_say": "Cántame una canción.", "okunus": "KAN-ta-me U-na kan-SYON", "emoji": "🎶", "hue": 0.12, "konu": "banabirşarkısöyle", "saat": "22:00"},
+  {"slug": "05_sen_benim_kaderimsin", "tr": "Sen benim kaderimsin", "es": "Eres mi destino", "es_say": "Eres mi destino.", "okunus": "E-res mi des-Tİ-no", "emoji": "✨", "hue": 0.98, "konu": "senbenimkaderimsin", "saat": "23:00"}
+]
