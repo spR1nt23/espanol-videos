@@ -1,0 +1,7 @@
+[
+  {"slug": "01_beni_hic_dusundun_mu", "tr": "Beni hiç düşündün mü?", "es": "¿Has pensado en mí?", "es_say": "¿Has pensado en mí?", "okunus": "as pen-SA-do en Mİ", "emoji": "💭", "hue": 0.62, "konu": "benihiçdüşündünmü", "saat": "18:00"},
+  {"slug": "02_seninle_uyanmak_istiyorum", "tr": "Seninle uyanmak istiyorum", "es": "Quiero despertar contigo", "es_say": "Quiero despertar contigo.", "okunus": "KYE-ro des-per-TAR kon-Tİ-go", "emoji": "🌅", "hue": 0.08, "konu": "seninleuyanmakistiyorum", "saat": "19:30"},
+  {"slug": "03_neden_uyumadin", "tr": "Neden uyumadın?", "es": "¿Por qué no dormiste?", "es_say": "¿Por qué no dormiste?", "okunus": "por KE no dor-MİS-te", "emoji": "😴", "hue": 0.7, "konu": "nedenuyumadın", "saat": "21:00"},
+  {"slug": "04_sen_benim_mutlulugumsun", "tr": "Sen benim mutluluğumsun", "es": "Tú eres mi felicidad", "es_say": "Tú eres mi felicidad.", "okunus": "tu E-res mi fe-li-si-DAD", "emoji": "😊", "hue": 0.95, "konu": "senbenimmutluluğumsun", "saat": "22:00"},
+  {"slug": "05_sana_bir_sey_soyleyecegim", "tr": "Sana bir şey söyleyeceğim", "es": "Te voy a decir algo", "es_say": "Te voy a decir algo.", "okunus": "te boy a de-SİR AL-go", "emoji": "🤫", "hue": 0.45, "konu": "sanabirşeysöyleyeceğim", "saat": "23:00"}
+]
