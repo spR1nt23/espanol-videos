@@ -1,0 +1,7 @@
+[
+  {"slug": "01_seni_hep_sevecegim", "tr": "Seni hep seveceğim", "es": "Siempre te voy a amar", "es_say": "Siempre te voy a amar.", "okunus": "SİEM-pre te boy a a-MAR", "emoji": "💞", "hue": 0.92, "konu": "senihepseveceğim", "saat": "18:00"},
+  {"slug": "02_bana_guveniyor_musun", "tr": "Bana güveniyor musun?", "es": "¿Tú confías en mí?", "es_say": "¿Tú confías en mí?", "okunus": "tu kon-Fİ-as en Mİ", "emoji": "🤝", "hue": 0.58, "konu": "banagüveniyormusun", "saat": "19:30"},
+  {"slug": "03_bugun_cok_guzelsin", "tr": "Bugün çok güzelsin", "es": "Hoy te ves muy linda", "es_say": "Hoy te ves muy linda.", "okunus": "oy te bes muy LİN-da", "emoji": "😍", "hue": 0.1, "konu": "bugünçokgüzelsin", "saat": "21:00"},
+  {"slug": "04_neden_bu_kadar_uzaksin", "tr": "Neden bu kadar uzaksın?", "es": "¿Por qué estás tan lejos?", "es_say": "¿Por qué estás tan lejos?", "okunus": "por KE es-TAS tan LE-hos", "emoji": "🌍", "hue": 0.68, "konu": "nedenbukadaruzaksın", "saat": "22:00"},
+  {"slug": "05_seni_her_gun_ozluyorum", "tr": "Seni her gün özlüyorum", "es": "Te extraño todos los días", "es_say": "Te extraño todos los días.", "okunus": "te eks-TRA-nyo TO-dos los Dİ-as", "emoji": "🥺", "hue": 0.78, "konu": "senihergünözlüyorum", "saat": "23:00"}
+]
