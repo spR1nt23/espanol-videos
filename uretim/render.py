@@ -106,34 +106,74 @@ def whoosh():
     return (lp * env * 0.5).astype(np.float32)
 
 # ---------- main ----------
+def syllables(ok):
+    words = [w for w in ok.replace("¿", "").replace("?", "").replace("¡", "").replace("!", "").split(" ") if w]
+    return [[x for x in w.split("-") if x] for w in words]
+
+def hece_layer(ok, active):
+    """Hece kutucuklari; active = kacinci hece vurgulu (-1: hicbiri)."""
+    fnt = font("Bold", 62); fntb = font("ExtraBold", 66)
+    items, k = [], 0
+    for wi, w in enumerate(syllables(ok)):
+        for si, sy in enumerate(w):
+            big = any(c.isupper() for c in sy)
+            if k == active: fill, tc = (255, 214, 102, 255), (40, 20, 0)
+            elif k < active: fill, tc = (255, 255, 255, 70), (255, 255, 255)
+            else: fill, tc = (0, 0, 0, 80), (255, 255, 255, 150)
+            f = fntb if big else fnt
+            tl = text_layer([sy], f, tc)
+            pw = tl.width + 34; ph = 104
+            im = pill(pw, ph, fill, r=26); im.alpha_composite(tl, ((pw - tl.width) // 2, (ph - tl.height) // 2))
+            items.append((im, si == 0 and wi > 0)); k += 1
+    rows, cur, cw = [], [], 0
+    for im, gap in items:
+        g = (34 if gap else 12) if cur else 0
+        if cw + g + im.width > 1000 and cur: rows.append(cur); cur, cw, g = [], 0, 0
+        cur.append((im, g)); cw += g + im.width
+    rows.append(cur)
+    rw = max(sum(g + im.width for im, g in r) for r in rows); rh = 104
+    out = Image.new("RGBA", (rw, rh * len(rows) + 16 * (len(rows) - 1)))
+    for ri, r in enumerate(rows):
+        x = (rw - sum(g + im.width for im, g in r)) // 2
+        for im, g in r:
+            x += g; out.alpha_composite(im, (x, ri * (rh + 16))); x += im.width
+    return out
+
 def render(item, outdir):
     slug = item["slug"]; wd = f"/home/claude/work/{slug}"; os.makedirs(wd, exist_ok=True)
     tr, es, ok, emj, hue = item["tr"], item["es"], item["okunus"], item["emoji"], item["hue"]
     es_say = item.get("es_say", es)
+    nsyl = sum(len(w) for w in syllables(ok))
     clips = {}
-    clips["q"] = say(TR_V, f"{tr}. İspanyolca nasıl denir, biliyor musun?", f"{wd}/q.wav")
+    clips["q"] = say(TR_V, f"{tr}.", f"{wd}/q.wav")
+    clips["isp"] = say(TR_V, "İspanyolcası?", f"{wd}/isp.wav")
     clips["a"] = say(ES_V, es_say, f"{wd}/a.wav")
     clips["slow"] = say(ES_V, es_say, f"{wd}/slow.wav", speed=0.68)
+    clips["hece"] = say(ES_V, es_say, f"{wd}/hece.wav", speed=0.5)
     clips["sira"] = say(TR_V, "Sıra sende! Yüksek sesle tekrar et.", f"{wd}/sira.wav")
-    clips["yorum"] = say(TR_V, "Bildiysen yorumlara yaz!", f"{wd}/yorum.wav")
+    clips["yorum"] = say(TR_V, "Sen bunu nasıl derdin? Yoruma yaz!", f"{wd}/yorum.wav")
     # timeline
     T = {}
-    T["q"] = 0.15; q_end = T["q"] + clips["q"]
-    T["cd"] = q_end + 0.15
-    T["ans"] = T["cd"] + 3.0
+    T["q"] = 0.2
+    T["isp"] = T["q"] + clips["q"] + 0.25
+    T["wait"] = T["isp"] + clips["isp"]
+    T["ans"] = T["wait"] + 1.0
     T["a"] = T["ans"] + 0.25
     T["slow"] = T["a"] + clips["a"] + 0.55
-    T["sira"] = T["slow"] + clips["slow"] + 0.45
-    T["rep"] = T["sira"] + clips["sira"] + 0.1  # user repeats
-    T["yorum"] = T["rep"] + 1.9
-    dur = T["yorum"] + clips["yorum"] + 1.1
+    T["hece"] = T["slow"] + clips["slow"] + 0.6
+    T["again"] = T["hece"] + clips["hece"] + 0.6
+    T["sira"] = T["again"] + clips["a"] + 0.7
+    T["rep"] = T["sira"] + clips["sira"] + 0.1
+    T["yorum"] = T["rep"] + 2.2
+    dur = max(20.6, T["yorum"] + clips["yorum"] + 1.4)
     # audio mix
     N = int(dur * SR) + SR; mix = np.zeros(N, np.float32)
     def put(sig, at, g=1.0):
         i = int(at * SR); mix[i:i + len(sig)] += sig[: N - i] * g
-    for k in ["q", "a", "slow", "sira", "yorum"]: put(load(f"{wd}/{k}.wav"), T[k], 1.0)
-    for i in range(3): put(tick(), T["cd"] + i, 0.45)
-    put(bell(), T["ans"], 0.35); put(whoosh(), T["sira"] - 0.25, 0.25); put(whoosh(), T["yorum"] - 0.25, 0.25)
+    for k in ["q", "isp", "a", "slow", "hece", "sira", "yorum"]: put(load(f"{wd}/{k}.wav"), T[k], 1.0)
+    put(load(f"{wd}/a.wav"), T["again"], 1.0)
+    put(tick(), T["wait"] + 0.05, 0.4); put(tick(), T["wait"] + 0.55, 0.4)
+    put(bell(), T["ans"], 0.35); put(whoosh(), T["hece"] - 0.25, 0.2); put(whoosh(), T["sira"] - 0.25, 0.25); put(whoosh(), T["yorum"] - 0.25, 0.25)
     mix = mix[: int(dur * SR)]
     mix /= max(1e-6, np.abs(mix).max()) / 0.9
     sf.write(f"{wd}/mix.wav", mix, SR)
@@ -142,30 +182,31 @@ def render(item, outdir):
     L = {}
     L["brand"] = text_layer(["İSPANYOLCA • GÜNÜN CÜMLESİ"], font("SemiBold", 38), (255, 255, 255, 215))
     L["flag"] = emoji("🇪🇸", 58)
-    L["emoji"] = emoji(emj, 270)
-    L["tr_big"] = text_layer([f"“{tr}”"], font("ExtraBold", 104), (255, 255, 255), stroke=5, stroke_fill=(0, 0, 0, 120), maxw=960)
-    for _fs in (92, 82, 74):  # 3+ satira tasarsa kucult
-        if L["tr_big"].height <= 340: break
-        L["tr_big"] = text_layer([f"“{tr}”"], font("ExtraBold", _fs), (255, 255, 255), stroke=5, stroke_fill=(0, 0, 0, 120), maxw=960)
-    L["tr_small"] = text_layer([f"“{tr}”"], font("Bold", 64), (255, 255, 255, 235), maxw=960)
-    L["nasil"] = text_layer(["İspanyolca nasıl denir?"], font("Bold", 66), (255, 214, 102))
-    L["biliyor"] = text_layer(["Biliyor musun?"], font("SemiBold", 58), (255, 255, 255))
-    L["think"] = emoji("🤔", 70)
-    L["dusun"] = text_layer(["Düşün…"], font("SemiBold", 56), (255, 255, 255, 220))
-    L["nums"] = {n: text_layer([str(n)], font("ExtraBold", 300), (255, 255, 255)) for n in (3, 2, 1)}
-    L["es"] = text_layer([es], font("ExtraBold", 112), (255, 214, 102), stroke=6, stroke_fill=(40, 20, 0, 160), maxw=860)
-    L["ok"] = text_layer([f"({ok})"], font("SemiBold", 58), (255, 255, 255, 235), maxw=980)
-    L["card"] = pill(1000, L["es"].height + L["ok"].height + 120, (0, 0, 0, 95), r=48)
-    L["normal"] = text_layer(["🔊"], font("Bold", 10), (0, 0, 0, 0))
-    L["lab_n"] = text_layer(["Normal hız"], font("Bold", 46), (255, 255, 255))
-    L["lab_s"] = text_layer(["Yavaş"], font("Bold", 46), (255, 255, 255))
-    L["e_spk"] = emoji("🔊", 52); L["e_turtle"] = emoji("🐢", 56)
-    L["sira"] = text_layer(["Sıra sende!"], font("ExtraBold", 110), (255, 255, 255), stroke=5, stroke_fill=(0, 0, 0, 120))
+    L["emoji"] = emoji(emj, 230)
+    L["tr_big"] = text_layer([f"“{tr}”"], font("ExtraBold", 124), (255, 255, 255), stroke=6, stroke_fill=(0, 0, 0, 130), maxw=980)
+    for _fs in (110, 98, 88):  # 3+ satira tasarsa kucult
+        if L["tr_big"].height <= 360: break
+        L["tr_big"] = text_layer([f"“{tr}”"], font("ExtraBold", _fs), (255, 255, 255), stroke=6, stroke_fill=(0, 0, 0, 130), maxw=980)
+    L["tr_small"] = text_layer([f"“{tr}”"], font("Bold", 66), (255, 255, 255, 235), maxw=980)
+    L["isp_big"] = text_layer(["İspanyolcası?"], font("ExtraBold", 104), (255, 214, 102), stroke=5, stroke_fill=(40, 20, 0, 150))
+    L["isp_small"] = text_layer(["İspanyolcası?"], font("Bold", 52), (255, 214, 102))
+    L["think"] = emoji("🤔", 96)
+    L["es"] = text_layer([es], font("ExtraBold", 112), (255, 214, 102), stroke=6, stroke_fill=(40, 20, 0, 160), maxw=880)
+    L["ok"] = text_layer([f"({ok})"], font("SemiBold", 60), (255, 255, 255, 235), maxw=960)
+    L["card"] = pill(1010, L["es"].height + L["ok"].height + 120, (0, 0, 0, 95), r=48)
+    L["lab_n"] = text_layer(["Normal hız"], font("Bold", 52), (255, 255, 255))
+    L["lab_s"] = text_layer(["Yavaş"], font("Bold", 52), (255, 255, 255))
+    L["lab_h"] = text_layer(["Heceleyelim"], font("Bold", 52), (255, 255, 255))
+    L["lab_g"] = text_layer(["Bir kez daha"], font("Bold", 52), (255, 255, 255)); L["e_again"] = emoji("🔁", 56)
+    L["e_spk"] = emoji("🔊", 58); L["e_turtle"] = emoji("🐢", 62); L["e_hece"] = emoji("✂️", 56)
+    L["hece"] = {i: hece_layer(ok, i) for i in range(-1, nsyl + 1)}
+    L["sira"] = text_layer(["Sıra sende!"], font("ExtraBold", 112), (255, 255, 255), stroke=5, stroke_fill=(0, 0, 0, 120))
     L["e_mic"] = emoji("🎤", 120)
-    L["tekrar"] = text_layer(["Yüksek sesle tekrar et"], font("SemiBold", 52), (255, 255, 255, 230))
-    L["yorum"] = text_layer(["Bildiysen", "yorumlara yaz!"], font("ExtraBold", 92), (255, 255, 255), stroke=4, stroke_fill=(0, 0, 0, 120), maxw=960)
-    L["e_down"] = emoji("👇", 120)
-    L["takip"] = text_layer(["Her gün yeni bir cümle için takip et"], font("SemiBold", 48), (255, 214, 102), maxw=940)
+    L["tekrar"] = text_layer(["Yüksek sesle tekrar et"], font("SemiBold", 56), (255, 255, 255, 230))
+    L["yorum"] = text_layer(["Sen bunu", "nasıl derdin?"], font("ExtraBold", 100), (255, 255, 255), stroke=5, stroke_fill=(0, 0, 0, 120), maxw=980)
+    L["yaz"] = text_layer(["Yoruma yaz!"], font("ExtraBold", 92), (255, 214, 102), stroke=5, stroke_fill=(40, 20, 0, 150))
+    L["e_down"] = emoji("👇", 110)
+    L["takip"] = text_layer(["Her gün yeni bir cümle için takip et"], font("SemiBold", 48), (255, 255, 255, 220), maxw=940)
     _, bokeh = make_bokeh(abs(hash(slug)) % 1000, hue)
 
     proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
@@ -176,61 +217,70 @@ def render(item, outdir):
     for fi in range(nf):
         t = fi / FPS
         fr = background(t, hue, bokeh)
-        # brand
         bw = L["brand"].width + 130
         paste(fr, pill(bw, 84, (0, 0, 0, 90)), W / 2, 150)
         paste(fr, L["flag"], W / 2 - bw / 2 + 60, 150); paste(fr, L["brand"], W / 2 + 32, 150)
-        cd, ans = T["cd"], T["ans"]
-        if t < cd:  # question
-            e = ease((t - 0.0) / 0.35)
+        ans = T["ans"]
+        if t < ans:  # hook: Turkce cumle buyuk + Ispanyolcasi?
+            e = ease(t / 0.3)
             bob = 12 * math.sin(t * 3)
-            paste(fr, L["emoji"], W / 2, 520 + bob, e, 0.6 + 0.4 * e)
-            paste(fr, L["tr_big"], W / 2, 880 + 60 * (1 - e), e)
-            e2 = ease((t - 0.9) / 0.35); paste(fr, L["nasil"], W / 2, 1110 + 40 * (1 - e2), e2)
-            e3 = ease((t - (T["q"] + clips["q"] * 0.62)) / 0.3)
-            paste(fr, L["biliyor"], W / 2 - 40, 1240, e3); paste(fr, L["think"], W / 2 + L["biliyor"].width / 2 + 10, 1238, e3, 0.6 + 0.4 * e3)
+            paste(fr, L["emoji"], W / 2, 500 + bob, e, 0.6 + 0.4 * e)
+            paste(fr, L["tr_big"], W / 2, 860 + 50 * (1 - e), e, 0.85 + 0.15 * e)
+            if t >= T["isp"] - 0.1:
+                e2 = ease((t - T["isp"] + 0.1) / 0.3)
+                paste(fr, L["isp_big"], W / 2, 1140, e2, 1.25 - 0.25 * e2)
+                paste(fr, L["think"], W / 2, 1290 + 6 * math.sin(t * 6), e2)
+            if t >= T["wait"]:
+                p = min(1, (t - T["wait"]) / 1.0)
+                paste(fr, pill(520, 18, (255, 255, 255, 60)), W / 2, 1400)
+                if p > 0.04: fr.alpha_composite(pill(int(520 * p), 18, (255, 214, 102, 255)), (int(W / 2 - 260), 1391))
         else:
-            paste(fr, L["tr_small"], W / 2, 330)
-            paste(fr, L["nasil"], W / 2, 330 + L["tr_small"].height / 2 + 50, 1, 0.75)
-        if cd <= t < ans:  # countdown
-            k = int(t - cd); n = 3 - k; ph = (t - cd) - k
-            cx, cy, R = W / 2, 960, 230
-            ov = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(ov)
-            d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=(0, 0, 0, 80), outline=(255, 255, 255, 60), width=18)
-            d.arc((cx - R, cy - R, cx + R, cy + R), -90, -90 + 360 * (1 - ((t - cd) / 3)), fill=(255, 214, 102), width=18)
-            fr.alpha_composite(ov)
-            sc = 1.35 - 0.35 * ease(ph / 0.25)
-            paste(fr, L["nums"][n], cx, cy - 12, ease(ph / 0.12), sc)
-            paste(fr, L["dusun"], W / 2, 1300, 0.6 + 0.4 * math.sin(t * 5) ** 2)
-        if t >= ans:  # answer
+            paste(fr, L["tr_small"], W / 2, 320)
+            paste(fr, L["isp_small"], W / 2, 320 + L["tr_small"].height / 2 + 44)
+        if ans <= t < T["yorum"] - 0.15:  # cevap karti
             e = ease((t - ans) / 0.3)
-            cy = 880
-            if t >= T["sira"]: cy = 880 - 70 * ease((t - T["sira"]) / 0.4)
+            cy = 840
+            if t >= T["sira"]: cy = 840 - 60 * ease((t - T["sira"]) / 0.4)
             paste(fr, L["card"], W / 2, cy, e, 0.9 + 0.1 * e)
             paste(fr, L["es"], W / 2, cy - L["ok"].height / 2 - 10, e, 0.7 + 0.3 * e)
             paste(fr, L["ok"], W / 2, cy + L["es"].height / 2 + 10, ease((t - ans - 0.25) / 0.3))
-            lab_y = cy + L["card"].height / 2 + 70
-            if t < T["slow"] - 0.2 and t < T["sira"]:
+            lab_y = cy + L["card"].height / 2 + 75
+            if t < T["slow"] - 0.2:
                 a = ease((t - T["a"]) / 0.25)
                 paste(fr, L["e_spk"], W / 2 - L["lab_n"].width / 2 - 25, lab_y, a); paste(fr, L["lab_n"], W / 2 + 30, lab_y, a)
-            elif t < T["sira"] - 0.1:
+            elif t < T["hece"] - 0.2:
                 a = ease((t - T["slow"] + 0.2) / 0.25)
                 paste(fr, L["e_turtle"], W / 2 - L["lab_s"].width / 2 - 30, lab_y, a); paste(fr, L["lab_s"], W / 2 + 32, lab_y, a)
+            elif t < T["again"] - 0.2:
+                a = ease((t - T["hece"] + 0.2) / 0.25)
+                paste(fr, L["e_hece"], W / 2 - L["lab_h"].width / 2 - 30, lab_y, a); paste(fr, L["lab_h"], W / 2 + 32, lab_y, a)
+                act = -1
+                if t >= T["hece"]: act = min(nsyl - 1, int((t - T["hece"]) / (clips["hece"] / nsyl)))
+                hl = L["hece"][act]
+                paste(fr, hl, W / 2, lab_y + 60 + hl.height / 2 + 10, a)
+            elif t < T["sira"] - 0.1:
+                a = ease((t - T["again"] + 0.2) / 0.25)
+                paste(fr, L["e_again"], W / 2 - L["lab_g"].width / 2 - 30, lab_y, a); paste(fr, L["lab_g"], W / 2 + 32, lab_y, a)
+                hl = L["hece"][nsyl]
+                paste(fr, hl, W / 2, lab_y + 60 + hl.height / 2 + 10, a)
         if T["sira"] <= t < T["yorum"] - 0.15:
             e = ease((t - T["sira"]) / 0.3)
             pulse = 1 + 0.06 * math.sin((t - T["sira"]) * 8)
-            paste(fr, L["e_mic"], W / 2, 1180, e, pulse)
-            paste(fr, L["sira"], W / 2, 1340, e, 0.8 + 0.2 * e)
-            paste(fr, L["tekrar"], W / 2, 1460, ease((t - T["sira"] - 0.4) / 0.3))
+            paste(fr, L["e_mic"], W / 2, 1220, e, pulse)
+            paste(fr, L["sira"], W / 2, 1380, e, 0.8 + 0.2 * e)
+            paste(fr, L["tekrar"], W / 2, 1500, ease((t - T["sira"] - 0.4) / 0.3))
             if t >= T["rep"]:
                 p = min(1, (t - T["rep"]) / (T["yorum"] - T["rep"]))
-                paste(fr, pill(600, 16, (255, 255, 255, 60)), W / 2, 1540)
-                if p > 0.03: fr.alpha_composite(pill(int(600 * p), 16, (255, 214, 102, 255)), (int(W / 2 - 300), 1532))
-        if t >= T["yorum"] - 0.15:
+                paste(fr, pill(600, 16, (255, 255, 255, 60)), W / 2, 1580)
+                if p > 0.03: fr.alpha_composite(pill(int(600 * p), 16, (255, 214, 102, 255)), (int(W / 2 - 300), 1572))
+        if t >= T["yorum"] - 0.15:  # kapanis
             e = ease((t - T["yorum"] + 0.15) / 0.3)
-            paste(fr, L["yorum"], W / 2, 1270 + 50 * (1 - e), e)
-            paste(fr, L["e_down"], W / 2, 1490 + 14 * math.sin(t * 9), e)
-            paste(fr, L["takip"], W / 2, 1640, ease((t - T["yorum"] - 0.4) / 0.3))
+            paste(fr, L["emoji"], W / 2, 620, e, 0.55)
+            paste(fr, L["yorum"], W / 2, 900 + 50 * (1 - e), e)
+            e2 = ease((t - T["yorum"] - 0.8) / 0.3)
+            paste(fr, L["yaz"], W / 2, 1150, e2, 1.2 - 0.2 * e2)
+            paste(fr, L["e_down"], W / 2, 1330 + 14 * math.sin(t * 9), e2)
+            paste(fr, L["takip"], W / 2, 1560, ease((t - T["yorum"] - 1.2) / 0.3))
         proc.stdin.write(fr.convert("RGB").tobytes())
     proc.stdin.close(); proc.wait()
     return dur, T

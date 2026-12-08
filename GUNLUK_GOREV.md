@@ -96,3 +96,5 @@ Kullanıcıyla Türkçe konuş. Kullanıcı genelde ortada olmaz: soru sorma, ma
     günde 4 sınırı olabilir: kalan video ertesi gün ÖNCE yüklensin (önceki günün videos/<tarih> klasörüne bak).
 - 11 Kas itibarıyla izlenmeler: "Neredesin?" 253 (1 günde!), "Beni özledin mi?" 111, "Seni çok özledim" 103, "Adın ne?" 27, "Hayatımın aşkısın" 24.
   Kısa soru cümleleri ve özlem teması öne çıkıyor.
+- 9 Ara: render.py panel yönlendirmesine göre güncellendi: önce Türkçe cümle büyük → "İspanyolcası?" + 1 sn bekleme → cevap (normal) → yavaş → heceleme (hece kutucukları) → bir kez daha → "Sıra sende" → "Sen bunu nasıl derdin? Yoruma yaz!". Süre 20-25 sn.
+  En iyi gidenler kısa, karşıya doğrudan söylenen günlük/aşk cümleleri ("Elimi tut" 3200, "Beni bekle" 769); uzun/klişe duygusal cümlelerden kaçın.

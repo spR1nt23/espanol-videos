@@ -1,0 +1,7 @@
+[
+  {"slug": "01_gozlerime_bak", "tr": "Gözlerime bak", "es": "Mírame a los ojos", "es_say": "Mírame a los ojos.", "okunus": "Mİ-ra-me a los O-hos", "emoji": "👀", "hue": 0.62, "konu": "gözlerimebak", "saat": "18:00"},
+  {"slug": "02_nereye_gidiyorsun", "tr": "Nereye gidiyorsun?", "es": "¿A dónde vas?", "es_say": "¿A dónde vas?", "okunus": "a DON-de bas", "emoji": "🚶", "hue": 0.08, "konu": "nereyegidiyorsun", "saat": "19:30"},
+  {"slug": "03_sesin_cok_guzel", "tr": "Sesin çok güzel", "es": "Tienes una voz muy bonita", "es_say": "Tienes una voz muy bonita.", "okunus": "Tİ-e-nes U-na bos muy bo-Nİ-ta", "emoji": "🎶", "hue": 0.85, "konu": "sesinçokgüzel", "saat": "21:00"},
+  {"slug": "04_yanima_gel", "tr": "Yanıma gel", "es": "Ven a mi lado", "es_say": "Ven a mi lado.", "okunus": "ben a mi LA-do", "emoji": "🫶", "hue": 0.95, "konu": "yanımagel", "saat": "22:00"},
+  {"slug": "05_kac_yasindasin", "tr": "Kaç yaşındasın?", "es": "¿Cuántos años tienes?", "es_say": "¿Cuántos años tienes?", "okunus": "KUAN-tos A-nyos Tİ-e-nes", "emoji": "🎂", "hue": 0.45, "konu": "kaçyaşındasın", "saat": "23:00"}
+]
