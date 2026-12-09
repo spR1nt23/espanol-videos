@@ -1,0 +1,7 @@
+[
+  {"slug": "01_elimi_birakma", "tr": "Elimi bırakma", "es": "No sueltes mi mano", "es_say": "No sueltes mi mano.", "okunus": "no SUEL-tes mi MA-no", "emoji": "🤝", "hue": 0.97, "konu": "elimibırakma", "saat": "18:00"},
+  {"slug": "02_ellerin_cok_yumusak", "tr": "Ellerin çok yumuşak", "es": "Tus manos son muy suaves", "es_say": "Tus manos son muy suaves.", "okunus": "tus MA-nos son muy SUA-bes", "emoji": "🤲", "hue": 0.88, "konu": "ellerinçokyumuşak", "saat": "19:30"},
+  {"slug": "03_bana_yaklas", "tr": "Bana yaklaş", "es": "Acércate a mí", "es_say": "Acércate a mí.", "okunus": "a-SER-ka-te a Mİ", "emoji": "🫂", "hue": 0.05, "konu": "banayaklaş", "saat": "21:00"},
+  {"slug": "04_beni_op", "tr": "Beni öp", "es": "Bésame ya", "es_say": "Bésame ya.", "okunus": "BE-sa-me YA", "emoji": "💋", "hue": 0.92, "konu": "beniöp", "saat": "22:00"},
+  {"slug": "05_saclarin_cok_guzel", "tr": "Saçların çok güzel", "es": "Tu pelo es precioso", "es_say": "Tu pelo es precioso.", "okunus": "tu PE-lo es pre-SYO-so", "emoji": "💇‍♀️", "hue": 0.55, "konu": "saçlarınçokgüzel", "saat": "23:00"}
+]
