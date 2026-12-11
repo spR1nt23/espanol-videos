@@ -98,3 +98,4 @@ Kullanıcıyla Türkçe konuş. Kullanıcı genelde ortada olmaz: soru sorma, ma
   Kısa soru cümleleri ve özlem teması öne çıkıyor.
 - 9 Ara: render.py panel yönlendirmesine göre güncellendi: önce Türkçe cümle büyük → "İspanyolcası?" + 1 sn bekleme → cevap (normal) → yavaş → heceleme (hece kutucukları) → bir kez daha → "Sıra sende" → "Sen bunu nasıl derdin? Yoruma yaz!". Süre 20-25 sn.
   En iyi gidenler kısa, karşıya doğrudan söylenen günlük/aşk cümleleri ("Elimi tut" 3200, "Beni bekle" 769); uzun/klişe duygusal cümlelerden kaçın.
+- 12 Ara: konu çeşitlendirildi (günlük/seyahat/aşk/komik): Acıktım, Hesap lütfen, Benimle çıkar mısın?, Çok utandım (dikkat: "embarazada" = hamile!), Tuvalet nerede?. "¿Me trae la cuenta?" TTS'te bozuk okundu → "La cuenta, por favor" kullanıldı.

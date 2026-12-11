@@ -1,0 +1,7 @@
+[
+  {"slug": "01_aciktim", "tr": "Acıktım", "es": "Tengo mucha hambre", "es_say": "Tengo mucha hambre.", "okunus": "TEN-go MU-cha AM-bre", "emoji": "🍽️", "hue": 0.08, "konu": "acıktım", "saat": "18:00"},
+  {"slug": "02_hesap_lutfen", "tr": "Hesap lütfen", "es": "La cuenta, por favor", "es_say": "La cuenta, por favor.", "okunus": "la KUEN-ta por fa-BOR", "emoji": "🧾", "hue": 0.33, "konu": "hesaplütfen", "saat": "19:30"},
+  {"slug": "03_benimle_cikar_misin", "tr": "Benimle çıkar mısın?", "es": "¿Quieres salir conmigo?", "es_say": "¿Quieres salir conmigo?", "okunus": "KYE-res sa-LİR kon-Mİ-go", "emoji": "🌹", "hue": 0.95, "konu": "benimleçıkarmısın", "saat": "21:00"},
+  {"slug": "04_cok_utandim", "tr": "Çok utandım", "es": "Me dio mucha vergüenza", "es_say": "Me dio mucha vergüenza.", "okunus": "me DYO MU-cha ber-GUEN-sa", "emoji": "🙈", "hue": 0.75, "konu": "çokutandım", "saat": "22:00"},
+  {"slug": "05_tuvalet_nerede", "tr": "Tuvalet nerede?", "es": "¿Dónde está el baño?", "es_say": "¿Dónde está el baño?", "okunus": "DON-de es-TA el BA-nyo", "emoji": "🚻", "hue": 0.55, "konu": "tuvaletnerede", "saat": "23:00"}
+]
