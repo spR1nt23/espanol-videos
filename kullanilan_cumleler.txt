@@ -153,3 +153,8 @@ Hesap lütfen
 Benimle çıkar mısın?
 Çok utandım
 Tuvalet nerede?
+Çok sıcakladım
+Numaranı verir misin?
+Yardım eder misin?
+Sanırım kayboldum
+Pardon, anlamadım

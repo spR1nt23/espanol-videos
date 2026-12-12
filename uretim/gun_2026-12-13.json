@@ -1,0 +1,7 @@
+[
+  {"slug": "01_cok_sicakladim", "tr": "Çok sıcakladım", "es": "Tengo mucho calor", "es_say": "Tengo mucho calor.", "okunus": "TEN-go MU-cho ka-LOR", "emoji": "🥵", "hue": 0.03, "konu": "çoksıcakladım", "saat": "18:00", "not": "Dikkat: 'Estoy caliente' deme, başka anlama gelir!"},
+  {"slug": "02_numarani_verir_misin", "tr": "Numaranı verir misin?", "es": "¿Me das tu número?", "es_say": "¿Me das tu número?", "okunus": "me DAS tu NU-me-ro", "emoji": "📱", "hue": 0.92, "konu": "numaranıverirmisin", "saat": "19:30"},
+  {"slug": "03_yardim_eder_misin", "tr": "Yardım eder misin?", "es": "¿Me puedes ayudar?", "es_say": "¿Me puedes ayudar?", "okunus": "me PUE-des a-yu-DAR", "emoji": "🙏", "hue": 0.45, "konu": "yardımedermisin", "saat": "21:00"},
+  {"slug": "04_sanirim_kayboldum", "tr": "Sanırım kayboldum", "es": "Creo que estoy perdido", "es_say": "Creo que estoy perdido.", "okunus": "KRE-o ke es-TOY per-Dİ-do", "emoji": "🗺️", "hue": 0.58, "konu": "sanırımkayboldum", "saat": "22:00"},
+  {"slug": "05_pardon_anlamadim", "tr": "Pardon, anlamadım", "es": "Perdón, no entendí", "es_say": "Perdón, no entendí.", "okunus": "per-DON no en-ten-Dİ", "emoji": "🤷", "hue": 0.78, "konu": "pardonanlamadım", "saat": "23:00"}
+]
