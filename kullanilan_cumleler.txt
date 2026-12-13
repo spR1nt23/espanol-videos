@@ -158,3 +158,8 @@ Numaranı verir misin?
 Yardım eder misin?
 Sanırım kayboldum
 Pardon, anlamadım
+Çok heyecanlıyım
+Bu akşam boş musun?
+Havalimanına nasıl giderim?
+Pardon, geç kaldım
+Daha yavaş konuşur musun?

@@ -1,0 +1,7 @@
+[
+  {"slug": "01_cok_heyecanliyim", "tr": "Çok heyecanlıyım", "es": "Estoy muy emocionado", "es_say": "Estoy muy emocionado.", "okunus": "es-TOY muy e-mo-sio-NA-do", "emoji": "🤩", "hue": 0.08, "konu": "çokheyecanlıyım", "saat": "18:00", "not": "Dikkat: 'Estoy excitado' deme, başka anlama gelir!"},
+  {"slug": "02_bu_aksam_bos_musun", "tr": "Bu akşam boş musun?", "es": "¿Estás libre esta noche?", "es_say": "¿Estás libre esta noche?", "okunus": "es-TAS Lİ-bre ES-ta NO-çe", "emoji": "🌙", "hue": 0.88, "konu": "buakşamboşmusun", "saat": "19:30"},
+  {"slug": "03_havalimanina_nasil_giderim", "tr": "Havalimanına nasıl giderim?", "es": "¿Cómo llego al aeropuerto?", "es_say": "¿Cómo llego al aeropuerto?", "okunus": "KO-mo YE-go al a-e-ro-PUER-to", "emoji": "✈️", "hue": 0.55, "konu": "havalimanınanasılgiderim", "saat": "21:00"},
+  {"slug": "04_gec_kaldim", "tr": "Pardon, geç kaldım", "es": "Perdón, llegué tarde", "es_say": "Perdón, llegué tarde.", "okunus": "per-DON ye-GE TAR-de", "emoji": "⏰", "hue": 0.15, "konu": "geçkaldım", "saat": "22:00"},
+  {"slug": "05_daha_yavas_konusur_musun", "tr": "Daha yavaş konuşur musun?", "es": "¿Puedes hablar más despacio?", "es_say": "¿Puedes hablar más despacio?", "okunus": "PUE-des a-BLAR mas des-PA-sio", "emoji": "🐌", "hue": 0.33, "konu": "dahayavaşkonuşurmusun", "saat": "23:00"}
+]

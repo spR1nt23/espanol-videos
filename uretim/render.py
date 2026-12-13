@@ -239,8 +239,10 @@ def render(item, outdir):
             paste(fr, L["isp_small"], W / 2, 320 + L["tr_small"].height / 2 + 44)
         if ans <= t < T["yorum"] - 0.15:  # cevap karti
             e = ease((t - ans) / 0.3)
-            cy = 840
-            if t >= T["sira"]: cy = 840 - 60 * ease((t - T["sira"]) / 0.4)
+            isp_bot = 320 + L["tr_small"].height / 2 + 44 + L["isp_small"].height / 2
+            cy0 = max(840, isp_bot + 36 + L["card"].height / 2)
+            cy = cy0
+            if t >= T["sira"] and cy0 <= 840: cy = cy0 - 60 * ease((t - T["sira"]) / 0.4)
             paste(fr, L["card"], W / 2, cy, e, 0.9 + 0.1 * e)
             paste(fr, L["es"], W / 2, cy - L["ok"].height / 2 - 10, e, 0.7 + 0.3 * e)
             paste(fr, L["ok"], W / 2, cy + L["es"].height / 2 + 10, ease((t - ans - 0.25) / 0.3))
@@ -264,15 +266,18 @@ def render(item, outdir):
                 hl = L["hece"][nsyl]
                 paste(fr, hl, W / 2, lab_y + 60 + hl.height / 2 + 10, a)
         if T["sira"] <= t < T["yorum"] - 0.15:
+            _isp_bot = 320 + L["tr_small"].height / 2 + 44 + L["isp_small"].height / 2
+            _cy0 = max(840, _isp_bot + 36 + L["card"].height / 2)
+            sh = max(0, (_cy0 if _cy0 > 840 else 780) + L["card"].height / 2 + 30 - 1160)
             e = ease((t - T["sira"]) / 0.3)
             pulse = 1 + 0.06 * math.sin((t - T["sira"]) * 8)
-            paste(fr, L["e_mic"], W / 2, 1220, e, pulse)
-            paste(fr, L["sira"], W / 2, 1380, e, 0.8 + 0.2 * e)
-            paste(fr, L["tekrar"], W / 2, 1500, ease((t - T["sira"] - 0.4) / 0.3))
+            paste(fr, L["e_mic"], W / 2, 1220 + sh, e, pulse)
+            paste(fr, L["sira"], W / 2, 1380 + sh, e, 0.8 + 0.2 * e)
+            paste(fr, L["tekrar"], W / 2, 1500 + sh, ease((t - T["sira"] - 0.4) / 0.3))
             if t >= T["rep"]:
                 p = min(1, (t - T["rep"]) / (T["yorum"] - T["rep"]))
-                paste(fr, pill(600, 16, (255, 255, 255, 60)), W / 2, 1580)
-                if p > 0.03: fr.alpha_composite(pill(int(600 * p), 16, (255, 214, 102, 255)), (int(W / 2 - 300), 1572))
+                paste(fr, pill(600, 16, (255, 255, 255, 60)), W / 2, 1580 + sh)
+                if p > 0.03: fr.alpha_composite(pill(int(600 * p), 16, (255, 214, 102, 255)), (int(W / 2 - 300), int(1572 + sh)))
         if t >= T["yorum"] - 0.15:  # kapanis
             e = ease((t - T["yorum"] + 0.15) / 0.3)
             paste(fr, L["emoji"], W / 2, 620, e, 0.55)
