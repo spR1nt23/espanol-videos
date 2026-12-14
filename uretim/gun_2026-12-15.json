@@ -1,0 +1,7 @@
+[
+  {"slug": "01_burada_cok_usuyorum", "tr": "Burada çok üşüyorum", "es": "Tengo mucho frío aquí", "es_say": "Tengo mucho frío aquí.", "okunus": "TEN-go MU-ço FRİ-o a-Kİ", "emoji": "🥶", "hue": 0.58, "konu": "buradaçoküşüyorum", "saat": "18:00", "not": "Dikkat: 'Estoy frío' deme, 'ben soğuk biriyim' gibi anlaşılır!"},
+  {"slug": "02_benimle_yemek_yer_misin", "tr": "Benimle yemek yer misin?", "es": "¿Quieres cenar conmigo?", "es_say": "¿Quieres cenar conmigo?", "okunus": "KYE-res se-NAR kon-Mİ-go", "emoji": "🍝", "hue": 0.93, "konu": "benimleyemekyermisin", "saat": "19:30"},
+  {"slug": "03_bir_bardak_su_alabilir_miyim", "tr": "Bir bardak su alabilir miyim?", "es": "¿Me da un vaso de agua?", "es_say": "¿Me da un vaso de agua?", "okunus": "me DA un BA-so de A-gua", "emoji": "💧", "hue": 0.5, "konu": "birbardaksualabilirmiyim", "saat": "21:00"},
+  {"slug": "04_hic_fikrim_yok", "tr": "Hiç fikrim yok", "es": "No tengo ni idea", "es_say": "No tengo ni idea.", "okunus": "no TEN-go ni i-DE-a", "emoji": "🤷", "hue": 0.12, "konu": "hiçfikrimyok", "saat": "22:00"},
+  {"slug": "05_kafam_karisti", "tr": "Kafam karıştı", "es": "Estoy confundido", "es_say": "Estoy confundido.", "okunus": "es-TOY kon-fun-Dİ-do", "emoji": "😵‍💫", "hue": 0.75, "konu": "kafamkarıştı", "saat": "23:00", "not": "Dikkat: 'Estoy constipado' deme, nezle oldum demek!"}
+]
