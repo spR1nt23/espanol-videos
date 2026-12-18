@@ -1,0 +1,7 @@
+[
+  {"slug": "01_cok_yoruldum", "tr": "Çok yoruldum", "es": "Estoy muy cansado", "es_say": "Estoy muy cansado.", "okunus": "es-TOY muy kan-SA-do", "emoji": "😴", "hue": 0.62, "konu": "çokyoruldum", "saat": "18:00", "not": "Dikkat: 'Estoy casado' deme, 'evliyim' demek!"},
+  {"slug": "02_tanistigimiza_memnun_oldum", "tr": "Tanıştığımıza memnun oldum", "es": "Encantado de conocerte", "es_say": "Encantado de conocerte.", "okunus": "en-kan-TA-do de ko-no-SER-te", "emoji": "🤝", "hue": 0.95, "konu": "tanıştığımızamemnunoldum", "saat": "19:30"},
+  {"slug": "03_bir_bilet_lutfen", "tr": "Bir bilet lütfen", "es": "Un boleto, por favor", "es_say": "Un boleto, por favor.", "okunus": "un bo-LE-to por fa-BOR", "emoji": "🎫", "hue": 0.48, "konu": "birbiletlütfen", "saat": "21:00"},
+  {"slug": "04_bugun_hava_cok_guzel", "tr": "Bugün hava çok güzel", "es": "Hoy hace muy buen tiempo", "es_say": "Hoy hace muy buen tiempo.", "okunus": "oy A-se muy buen TYEM-po", "emoji": "☀️", "hue": 0.1, "konu": "bugünhavaçokgüzel", "saat": "22:00"},
+  {"slug": "05_sadece_saka_yapiyorum", "tr": "Sadece şaka yapıyorum", "es": "Solo estoy bromeando", "es_say": "Solo estoy bromeando.", "okunus": "SO-lo es-TOY bro-me-AN-do", "emoji": "😜", "hue": 0.78, "konu": "sadeceşakayapıyorum", "saat": "23:00"}
+]
