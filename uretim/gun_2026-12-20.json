@@ -1,0 +1,7 @@
+[
+  {"slug": "01_cok_sikildim", "tr": "Çok sıkıldım", "es": "Estoy muy aburrido", "es_say": "Estoy muy aburrido.", "okunus": "es-TOY muy a-bu-Rİ-do", "emoji": "🥱", "hue": 0.58, "konu": "çoksıkıldım", "saat": "18:00", "not": "Dikkat: 'Soy aburrido' deme, 'sıkıcı biriyim' demek!"},
+  {"slug": "02_bir_daha_goruselim_mi", "tr": "Bir daha görüşelim mi?", "es": "¿Nos vemos otra vez?", "es_say": "¿Nos vemos otra vez?", "okunus": "nos BE-mos O-tra bes", "emoji": "😍", "hue": 0.93, "konu": "birdahagörüşelimmi", "saat": "19:30"},
+  {"slug": "03_otel_nerede", "tr": "Otel nerede?", "es": "¿Dónde está el hotel?", "es_say": "¿Dónde está el hotel?", "okunus": "DON-de es-TA el o-TEL", "emoji": "🏨", "hue": 0.5, "konu": "otelnerede", "saat": "21:00"},
+  {"slug": "04_hafta_sonun_nasildi", "tr": "Hafta sonun nasıldı?", "es": "¿Qué tal tu fin de semana?", "es_say": "¿Qué tal tu fin de semana?", "okunus": "ke tal tu fin de se-MA-na", "emoji": "🌤️", "hue": 0.12, "konu": "haftasonunnasıldı", "saat": "22:00"},
+  {"slug": "05_beni_hep_gulduruyorsun", "tr": "Beni hep güldürüyorsun", "es": "Siempre me haces reír", "es_say": "Siempre me haces reír.", "okunus": "SYEM-pre me A-ses re-İR", "emoji": "😂", "hue": 0.76, "konu": "benihepgüldürüyorsun", "saat": "23:00"}
+]
