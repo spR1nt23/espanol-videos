@@ -1,0 +1,7 @@
+[
+  {"slug": "01_sevgilin_var_mi", "tr": "Sevgilin var mı?", "es": "¿Tienes pareja?", "es_say": "¿Tienes pareja?", "okunus": "TYE-nes pa-RE-ha", "emoji": "😏", "hue": 0.93, "konu": "sevgilinvarmı", "saat": "18:00"},
+  {"slug": "02_cikis_nerede", "tr": "Çıkış nerede?", "es": "¿Dónde está la salida?", "es_say": "¿Dónde está la salida?", "okunus": "DON-de es-TA la sa-Lİ-da", "emoji": "🚪", "hue": 0.5, "konu": "çıkışnerede", "saat": "19:30", "not": "Dikkat: 'éxito' deme, 'başarı' demek!"},
+  {"slug": "03_kartla_odeyebilir_miyim", "tr": "Kartla ödeyebilir miyim?", "es": "¿Puedo pagar con tarjeta?", "es_say": "¿Puedo pagar con tarjeta?", "okunus": "PUE-do pa-GAR kon tar-HE-ta", "emoji": "💳", "hue": 0.12, "konu": "kartlaödeyebilirmiyim", "saat": "21:00"},
+  {"slug": "04_ne_demek_istiyorsun", "tr": "Ne demek istiyorsun?", "es": "¿Qué quieres decir?", "es_say": "¿Qué quieres decir?", "okunus": "ke KYE-res de-SİR", "emoji": "🤨", "hue": 0.58, "konu": "nedemekistiyorsun", "saat": "22:00"},
+  {"slug": "05_bugun_beni_mutlu_ettin", "tr": "Bugün beni mutlu ettin", "es": "Hoy me hiciste feliz", "es_say": "Hoy me hiciste feliz.", "okunus": "oy me i-SİS-te fe-LİS", "emoji": "🥰", "hue": 0.76, "konu": "bugünbenimutluettin", "saat": "23:00"}
+]
