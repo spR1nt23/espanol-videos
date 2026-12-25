@@ -126,9 +126,14 @@ def hece_layer(ok, active):
             im = pill(pw, ph, fill, r=26); im.alpha_composite(tl, ((pw - tl.width) // 2, (ph - tl.height) // 2))
             items.append((im, si == 0 and wi > 0)); k += 1
     rows, cur, cw = [], [], 0
-    for im, gap in items:
+    for j, (im, gap) in enumerate(items):
         g = (34 if gap else 12) if cur else 0
-        if cw + g + im.width > 1000 and cur: rows.append(cur); cur, cw, g = [], 0, 0
+        need = im.width  # satiri kelime ortasindan degil kelime basindan bol
+        if gap:
+            for im2, g2 in items[j + 1:]:
+                if g2: break
+                need += 12 + im2.width
+        if cw + g + need > 1000 and cur: rows.append(cur); cur, cw, g = [], 0, 0
         cur.append((im, g)); cw += g + im.width
     rows.append(cur)
     rw = max(sum(g + im.width for im, g in r) for r in rows); rh = 104
@@ -207,6 +212,10 @@ def render(item, outdir):
     L["yaz"] = text_layer(["Yoruma yaz!"], font("ExtraBold", 92), (255, 214, 102), stroke=5, stroke_fill=(40, 20, 0, 150))
     L["e_down"] = emoji("👇", 110)
     L["takip"] = text_layer(["Her gün yeni bir cümle için takip et"], font("SemiBold", 48), (255, 255, 255, 220), maxw=940)
+    if item.get("ipucu"):  # istege bagli ipucu kutusu (komik yanlis anlasilma vb.)
+        tx = text_layer(item["ipucu"].split("\n"), font("Bold", 50), (40, 20, 0), maxw=860)
+        L["ipucu"] = pill(tx.width + 70, tx.height + 44, (255, 214, 102, 255), r=40)
+        L["ipucu"].alpha_composite(tx, (35, 22))
     _, bokeh = make_bokeh(abs(hash(slug)) % 1000, hue)
 
     proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
@@ -222,10 +231,10 @@ def render(item, outdir):
         paste(fr, L["flag"], W / 2 - bw / 2 + 60, 150); paste(fr, L["brand"], W / 2 + 32, 150)
         ans = T["ans"]
         if t < ans:  # hook: Turkce cumle buyuk + Ispanyolcasi?
-            e = ease(t / 0.3)
+            e = ease(0.45 + t / 0.3)  # ilk karede cumle gorunsun
             bob = 12 * math.sin(t * 3)
             paste(fr, L["emoji"], W / 2, 500 + bob, e, 0.6 + 0.4 * e)
-            paste(fr, L["tr_big"], W / 2, 860 + 50 * (1 - e), e, 0.85 + 0.15 * e)
+            paste(fr, L["tr_big"], W / 2, 860 + 50 * (1 - e), 1, 0.85 + 0.15 * e)
             if t >= T["isp"] - 0.1:
                 e2 = ease((t - T["isp"] + 0.1) / 0.3)
                 paste(fr, L["isp_big"], W / 2, 1140, e2, 1.25 - 0.25 * e2)
@@ -265,6 +274,10 @@ def render(item, outdir):
                 paste(fr, L["e_again"], W / 2 - L["lab_g"].width / 2 - 30, lab_y, a); paste(fr, L["lab_g"], W / 2 + 32, lab_y, a)
                 hl = L["hece"][nsyl]
                 paste(fr, hl, W / 2, lab_y + 60 + hl.height / 2 + 10, a)
+        if "ipucu" in L and T["slow"] - 0.2 <= t < T["sira"] - 0.1:
+            e = ease((t - T["slow"] + 0.2) / 0.3)
+            _hb = lab_y + 70 + L["hece"][nsyl].height  # hece kutularinin alti
+            paste(fr, L["ipucu"], W / 2, max(1480, _hb + 45 + L["ipucu"].height / 2), e, 0.85 + 0.15 * e)
         if T["sira"] <= t < T["yorum"] - 0.15:
             _isp_bot = 320 + L["tr_small"].height / 2 + 44 + L["isp_small"].height / 2
             _cy0 = max(840, _isp_bot + 36 + L["card"].height / 2)

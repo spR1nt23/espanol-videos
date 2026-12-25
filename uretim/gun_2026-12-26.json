@@ -1,0 +1,7 @@
+[
+  {"slug": "01_artik_hazirim", "tr": "Artık hazırım", "es": "Ya estoy listo", "es_say": "Ya estoy listo.", "okunus": "ya es-TOY LİS-to", "emoji": "😎", "hue": 0.58, "konu": "artıkhazırım", "saat": "18:00", "ipucu": "Dikkat! “Soy listo” dersen\n“Ben zekiyim” olur", "not": "Dikkat: 'Soy listo' dersen 'ben zekiyim' olur! Kadınsan 'lista' de."},
+  {"slug": "02_seni_nereden_taniyorum", "tr": "Seni nereden tanıyorum?", "es": "¿De dónde te conozco?", "es_say": "¿De dónde te conozco?", "okunus": "de DON-de te ko-NOS-ko", "emoji": "🤔", "hue": 0.93, "konu": "senineredentanıyorum", "saat": "19:30"},
+  {"slug": "03_fotografimi_ceker_misin", "tr": "Fotoğrafımı çeker misin?", "es": "¿Me tomas una foto?", "es_say": "¿Me tomas una foto?", "okunus": "me TO-mas U-na FO-to", "emoji": "📸", "hue": 0.5, "konu": "fotoğrafımıçekermisin", "saat": "21:00", "ipucu": "İspanya'da şöyle derler:\n“¿Me haces una foto?”", "not": "İspanya'da daha çok '¿Me haces una foto?' denir."},
+  {"slug": "04_merak_etme", "tr": "Merak etme", "es": "No te preocupes", "es_say": "No te preocupes.", "okunus": "no te pre-o-KU-pes", "emoji": "😌", "hue": 0.12, "konu": "meraketme", "saat": "22:00"},
+  {"slug": "05_yanima_oturur_musun", "tr": "Yanıma oturur musun?", "es": "¿Te sientas a mi lado?", "es_say": "¿Te sientas a mi lado?", "okunus": "te SYEN-tas a mi LA-do", "emoji": "🥰", "hue": 0.76, "konu": "yanımaotururmusun", "saat": "23:00"}
+]
