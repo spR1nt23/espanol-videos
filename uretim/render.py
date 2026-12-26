@@ -198,6 +198,12 @@ def render(item, outdir):
     L["think"] = emoji("🤔", 96)
     L["es"] = text_layer([es], font("ExtraBold", 112), (255, 214, 102), stroke=6, stroke_fill=(40, 20, 0, 160), maxw=880)
     L["ok"] = text_layer([f"({ok})"], font("SemiBold", 60), (255, 255, 255, 235), maxw=960)
+    for _fs in (100, 92, 84):  # cevap 3+ satira tasarsa kucult (ipucu kutusu ekrandan tasmasin)
+        if L["es"].height <= 380: break
+        L["es"] = text_layer([es], font("ExtraBold", _fs), (255, 214, 102), stroke=6, stroke_fill=(40, 20, 0, 160), maxw=920)
+    for _fs in (54, 50):  # okunus tek satira sigsin
+        if L["ok"].height <= 110: break
+        L["ok"] = text_layer([f"({ok})"], font("SemiBold", _fs), (255, 255, 255, 235), maxw=960)
     L["card"] = pill(1010, L["es"].height + L["ok"].height + 120, (0, 0, 0, 95), r=48)
     L["lab_n"] = text_layer(["Normal hız"], font("Bold", 52), (255, 255, 255))
     L["lab_s"] = text_layer(["Yavaş"], font("Bold", 52), (255, 255, 255))
