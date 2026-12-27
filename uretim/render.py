@@ -156,7 +156,7 @@ def render(item, outdir):
     clips["slow"] = say(ES_V, es_say, f"{wd}/slow.wav", speed=0.68)
     clips["hece"] = say(ES_V, es_say, f"{wd}/hece.wav", speed=0.5)
     clips["sira"] = say(TR_V, "Sıra sende! Yüksek sesle tekrar et.", f"{wd}/sira.wav")
-    clips["yorum"] = say(TR_V, "Sen bunu nasıl derdin? Yoruma yaz!", f"{wd}/yorum.wav")
+    clips["yorum"] = say(TR_V, "Sen bunu nasıl derdin? Yoruma, yaz.", f"{wd}/yorum.wav")
     # timeline
     T = {}
     T["q"] = 0.2
