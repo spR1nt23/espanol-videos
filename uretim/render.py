@@ -150,7 +150,7 @@ def render(item, outdir):
     es_say = item.get("es_say", es)
     nsyl = sum(len(w) for w in syllables(ok))
     clips = {}
-    clips["q"] = say(TR_V, f"{tr}.", f"{wd}/q.wav")
+    clips["q"] = say(TR_V, item.get("tr_say", tr if tr[-1] in "?!" else f"{tr}."), f"{wd}/q.wav")
     clips["isp"] = say(TR_V, "İspanyolcası?", f"{wd}/isp.wav")
     clips["a"] = say(ES_V, es_say, f"{wd}/a.wav")
     clips["slow"] = say(ES_V, es_say, f"{wd}/slow.wav", speed=0.68)
