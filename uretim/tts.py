@@ -32,8 +32,8 @@ def transcribe(path, lang):
     r = _rec[lang]
     d, sr = sf.read(path, dtype="float32")
     if sr != 16000:
-        import subprocess
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-ar", "16000", "-ac", "1", "/tmp/_16k.wav"], check=True)
-        d, sr = sf.read("/tmp/_16k.wav", dtype="float32")
+        import subprocess, os; _tmp = f"/tmp/_16k_{os.getpid()}.wav"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-ar", "16000", "-ac", "1", _tmp], check=True)
+        d, sr = sf.read(_tmp, dtype="float32")
     st = r.create_stream(); st.accept_waveform(sr, d); r.decode_stream(st)
     return st.result.text.strip()
