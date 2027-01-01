@@ -1,7 +1,12 @@
 import os, sys, json, math, subprocess, colorsys
 import numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-from tts import say
+from tts import say as _say
+
+def say(voice, text, out, speed=1.0):
+    """KLIP_HAZIR=1: onceden uretilip transcribe ile dogrulanmis klibi aynen kullan."""
+    if os.environ.get("KLIP_HAZIR"): return sf.info(out).duration
+    return _say(voice, text, out, speed)
 
 W, H, FPS, SR = 1080, 1920, 30, 44100
 A = "/home/claude/assets"
